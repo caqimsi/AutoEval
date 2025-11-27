@@ -4,88 +4,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Checklist d&apos;auto-&eacute;valuation — Enseignant</title>
+  <title>Checklist d'auto-évaluation — Enseignant</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
     :root {
-      --bg: #f6f8fb;
-      --card: #fff;
-      --muted: #555;
-      --accent: #0b5cff;
-      --border: #e6e9ef;
-      --sans: "Helvetica Neue", Arial, sans-serif;
+      --parchment: #f4e8d0;
+      --parchment-dark: #e8dcc0;
+      --ink: #2c1810;
+      --ink-light: #5a4032;
+      --border-color: #8b7355;
+      --accent: #8b4513;
+      --gold: #d4af37;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     html,
     body {
+      min-height: 100%;
+      font-family: 'Crimson Text', serif;
+      background: linear-gradient(135deg, #3d2817 0%, #5a4032 50%, #3d2817 100%);
+      color: var(--ink);
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
       height: 100%;
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: #111;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(90, 64, 50, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .page {
-      max-width: 800px;
-      margin: 18px auto;
-      padding: 18px;
-      background: var(--card);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 30px rgba(16, 24, 40, 0.06);
+      position: relative;
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 35px 45px;
+      background: var(--parchment);
+      background-image: 
+        url('data:image/svg+xml,%3Csvg width="100" height="100" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" /%3E%3CfeColorMatrix values="0 0 0 0 0, 0 0 0 0 0, 0 0 0 0 0, 0 0 0 0.03 0"/%3E%3C/filter%3E%3Crect width="100" height="100" filter="url(%23noise)" opacity="0.6"/%3E%3C/svg%3E'),
+        linear-gradient(180deg, rgba(244, 232, 208, 0) 0%, rgba(232, 220, 192, 0.3) 50%, rgba(244, 232, 208, 0) 100%);
+      box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        inset 0 0 100px rgba(139, 115, 85, 0.1),
+        0 0 0 1px rgba(139, 115, 85, 0.3);
+      border-radius: 3px;
+      z-index: 1;
+    }
+
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(139, 69, 19, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(139, 69, 19, 0.06) 0%, transparent 30%),
+        radial-gradient(circle at 50% 50%, rgba(90, 64, 50, 0.04) 0%, transparent 50%);
+      pointer-events: none;
+      border-radius: 3px;
+    }
+
+    /* Decorative border */
+    .page::after {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      border: 2px solid var(--border-color);
+      border-image: repeating-linear-gradient(
+        45deg,
+        var(--border-color),
+        var(--border-color) 10px,
+        var(--gold) 10px,
+        var(--gold) 12px
+      ) 2;
+      pointer-events: none;
+      opacity: 0.4;
     }
 
     header {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 12px;
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 3px double var(--border-color);
+    }
+
+    .header-ornament {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 20px;
+      color: var(--gold);
     }
 
     .logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), #000);
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 15px;
+      background: radial-gradient(circle, var(--gold), var(--accent));
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
+      color: var(--parchment);
+      font-family: 'Cinzel', serif;
       font-weight: 700;
+      font-size: 28px;
+      box-shadow: 
+        0 4px 15px rgba(139, 69, 19, 0.4),
+        inset 0 2px 5px rgba(255, 255, 255, 0.3);
+      border: 3px solid var(--border-color);
     }
 
     h1 {
-      font-size: 18px;
-      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.2);
+      letter-spacing: 1px;
     }
 
     p.lead {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-light);
+      font-size: 15px;
+      margin-bottom: 6px;
     }
 
     .meta {
-      margin-top: 6px;
-      color: var(--muted);
+      color: var(--ink-light);
       font-size: 13px;
+      margin-top: 8px;
     }
 
     form {
-      margin-top: 10px;
+      margin-top: 20px;
     }
 
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 15px;
+      margin-bottom: 15px;
     }
 
     label {
       display: block;
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 6px;
-      color: #16325c;
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--accent);
+      letter-spacing: 0.5px;
     }
 
     input[type="text"],
@@ -93,168 +181,290 @@
     select,
     textarea {
       width: 100%;
-      box-sizing: border-box;
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      background: linear-gradient(180deg, #fff, #fbfdff);
+      padding: 10px 12px;
+      border: 2px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.5);
+      font-family: 'Crimson Text', serif;
+      font-size: 15px;
+      color: var(--ink);
+      border-radius: 0;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 10px rgba(139, 69, 19, 0.2);
     }
 
     textarea {
-      min-height: 84px;
+      min-height: 80px;
       resize: vertical;
-      padding: 10px;
     }
 
     .section {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fbfdff;
+      margin-top: 20px;
+      padding: 18px;
+      background: rgba(232, 220, 192, 0.4);
+      border: 2px solid var(--border-color);
+      border-radius: 0;
+    }
+
+    .section-ornament {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 16px;
+      margin-right: 8px;
     }
 
     .section h2 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      color: #0b4cbf;
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-color);
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     .hint {
       font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 8px;
+      color: var(--ink-light);
+      font-style: italic;
+      margin: 15px 0;
+      padding: 10px;
+      background: rgba(139, 115, 85, 0.1);
+      border-left: 3px solid var(--gold);
+    }
+
+    table.checks {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table.checks th,
+    table.checks td {
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      text-align: left;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    table.checks th {
+      background: rgba(139, 69, 19, 0.15);
+      color: var(--accent);
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    table.checks tbody tr {
+      background: rgba(255, 255, 255, 0.3);
+      transition: background 0.3s ease;
+    }
+
+    table.checks tbody tr:hover {
+      background: rgba(212, 175, 55, 0.1);
     }
 
     .choices {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 6px;
     }
 
     .choice {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: #fff;
-      border: 1px solid #eef5ff;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid var(--border-color);
       font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s ease;
     }
 
-    table.checks {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
+    .choice:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold);
     }
 
-    table.checks th,
-    table.checks td {
-      border: 1px solid #eef2f8;
-      padding: 4px;
-      text-align: left;
-      font-size: 13px;
-      vertical-align: middle;
-    }
-
-    table.checks th {
-      background: #f3f8ff;
-      color: #0b4cbf;
-      font-weight: 700;
-    }
-
-    .btn {
-      background: var(--accent);
-      color: white;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: none;
-      font-weight: 700;
-      text-decoration: none;
+    .choice input[type="radio"] {
       cursor: pointer;
     }
 
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: var(--parchment);
+      padding: 14px 28px;
+      border: 2px solid var(--border-color);
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      text-transform: uppercase;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+
     .footer {
-      margin-top: 18px;
-      font-size: 13px;
-      color: var(--muted);
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 3px double var(--border-color);
+      font-size: 12px;
+      color: var(--ink-light);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(139, 69, 19, 0.08);
+      border: 2px solid var(--border-color);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .checkbox-inline:hover {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    .checkbox-inline input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    /* PDF-specific styles */
+    .pdf-mode .btn,
+    .pdf-mode .hint {
+      display: none !important;
+    }
+
+    .pdf-mode input[type="radio"]:not(:checked),
+    .pdf-mode input[type="checkbox"]:not(:checked) {
+      opacity: 0.3;
+    }
+
+    .pdf-mode input[type="radio"]:checked,
+    .pdf-mode input[type="checkbox"]:checked {
+      position: relative;
+    }
+
+    .pdf-mode input[type="radio"]:checked::after {
+      content: '✓';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .pdf-mode input[type="checkbox"]:checked::after {
+      content: '✓';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .pdf-mode .choice {
+      border-color: var(--border-color);
+    }
+
+    .pdf-mode .choice:has(input:checked) {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .pdf-mode input,
+    .pdf-mode textarea,
+    .pdf-mode select {
+      border-color: var(--border-color) !important;
+      background: rgba(255, 255, 255, 0.7) !important;
+    }
 
     @media print {
-
-      /*
-      body { 
+      body {
+        background: white;
       }
-      */
-      .btn,
-      .footer,
-      .hint {
-        display: none !important;
+
+      body::before {
+        display: none;
       }
 
       .page {
         box-shadow: none;
         border: none;
-        background: white;
         margin: 0;
-        padding: 12mm;
+        padding: 15mm;
         max-width: 100%;
       }
 
+      .btn,
+      .hint {
+        display: none !important;
+      }
+
       .section {
-        break-inside: auto;
-        /* Allow breaks */
-        page-break-inside: auto;
-        /* Fallback */
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
-      input,
-      textarea,
-      select {
-        border: none !important;
-        background: transparent !important;
-        box-shadow: none !important;
-        color: #000 !important;
+      input[type="radio"]:checked::after {
+        content: '✓';
+        position: absolute;
+        font-size: 16px;
+        color: var(--accent);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
       }
 
-      input[type="radio"],
-      input[type="checkbox"] {
-        background-color: #00ABFE !important;
+      .page {
+        margin: 15px;
+        padding: 30px 25px;
       }
 
-      html,
-      /*body {
-        overflow-x: unset !important;
-      }
-      */
-      #checklist,
-      #checklist * {
-        visibility: visible;
+      h1 {
+        font-size: 20px;
       }
 
-      #checklist {
-        position: relative;
-        left: 0;
-        top: 0;
-      }
-
-      .choice.print-show {
-        display: inline-block;
-        font-weight: 700;
-        color: #000;
-      }
-
-      .choice.print-show::before {
-        content: "✔ ";
-        color: #000;
-        font-weight: 700;
+      .footer {
+        flex-direction: column;
+        text-align: center;
       }
     }
   </style>
@@ -264,46 +474,45 @@
   <div class="page">
     <header>
       <div class="logo">QA</div>
-      <div>
-        <h1>Checklist d&apos;auto&minus;&eacute;valuation &mdash; Enseignant &mdash; Univ. Oran 2 MBA</h1>
-        <p class="lead">Objectif : auto&minus;diagnostic, collecte de preuves et plan d&apos;am&eacute;lioration.</p>
-        <div class="meta">Remplir &aacute; la fin du semestre/lors de l&apos;auto&minus;&eacute;valuation annuelle.
-        </div>
-      </div>
+      <h1>Checklist d'auto-évaluation — Enseignant</h1>
+      <p class="lead">Université d'Oran 2 Mohamed Ben Ahmed</p>
+      <p class="lead">Objectif : auto-diagnostic, collecte de preuves et plan d'amélioration</p>
+      <div class="meta">À remplir à la fin du semestre/lors de l'auto-évaluation annuelle</div>
+      <div class="header-ornament">❦</div>
     </header>
 
     <form id="checklist" autocomplete="off">
       <!-- En-tête -->
       <div class="grid">
         <div>
-          <label for="enseignant">Nom de l&apos;enseignant</label>
-          <input id="enseignant" name="enseignant" type="text" placeholder="Nom et Pr&eacute;nom" required>
+          <label for="enseignant">Nom de l'enseignant</label>
+          <input id="enseignant" name="enseignant" type="text" placeholder="Nom et Prénom" required>
         </div>
         <div>
-          <label for="unite">Nom de l&apos;enseignant</label>
-          <input id="unite" name="unite" type="text" placeholder="Unit&eacute;" required>
+          <label for="unite">Unité</label>
+          <input id="unite" name="unite" type="text" placeholder="Unité" required>
         </div>
         <div>
-          <label for="type_enseignement">Type d&apos;enseignement</label>
+          <label for="type_enseignement">Type d'enseignement</label>
           <select id="type_enseignement" name="type_enseignement">
-            <option value="">-- S&eacute;lectionner --</option>
+            <option value="">-- Sélectionner --</option>
             <option>Cours magistral</option>
             <option>TD</option>
             <option>TP</option>
             <option>Projet</option>
-            <option>Formation &aacute; distance</option>
+            <option>Formation à distance</option>
             <option>Autre</option>
           </select>
         </div>
         <div>
-          <label for="periode">P&eacute;riode (Semestre/Ann&eacute;e)</label>
+          <label for="periode">Période (Semestre/Année)</label>
           <input id="periode" name="periode" type="text" placeholder="Ex : Semestre 1 - 2025/2026">
         </div>
       </div>
 
-      <div style="margin-top:12px;display:flex;gap:12px;align-items:center">
+      <div style="margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
         <div style="flex:1">
-          <label for="cellule">Facult&eacute;/Institut</label>
+          <label for="cellule">Faculté/Institut</label>
           <input id="cellule" name="cellule" type="text" placeholder="FLE, IMSI ...">
         </div>
         <div style="width:250px">
@@ -312,459 +521,559 @@
         </div>
       </div>
 
-      <p class="hint">Instruction : pour chaque item, cochez la case correspondante
-        &lpar;Oui/Partiellement/Non/&lpar;N/A&rpar;&rpar.
-        Utilisez le champ commentaire pour pr&eacute;ciser ou lister les preuves d&eacute;pos&eacute;es.</p>
+      <p class="hint">✦ Instruction : pour chaque item, cochez la case correspondante (Oui/Partiellement/Non/N/A).
+        Utilisez le champ commentaire pour préciser ou lister les preuves déposées.</p>
 
-      <form id="checklist">
-        <!-- Sections with checklist tables -->
-        <div class="section" id="conception">
-          <h2>Rubrique A — Conception p&eacute;dagogique</h2>
-          <table class="checks" role="table">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th style="width:280px">R&eacute;ponse</th>
-                <th>Preuves/Commentaires</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1. Les objectifs p&eacute;dagogiques sont formul&eacute;s et accessibles aux &eacute;tudiants.</td>
-                <td>
-                  <div class="choices" role="group" aria-label="item1">
-                    <label class="choice"><input type="radio" name="a1" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="a1" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="a1" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="a1" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="a1_preuve" type="text" placeholder="Ex : syllabus.pdf — emplacement (Drive/URL)"></td>
-              </tr>
+      <!-- Sections with checklist tables -->
+      <div class="section" id="conception">
+        <h2><span class="section-ornament">✦</span>Rubrique A — Conception pédagogique</h2>
+        <table class="checks" role="table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="width:280px">Réponse</th>
+              <th>Preuves/Commentaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Les objectifs pédagogiques sont formulés et accessibles aux étudiants.</td>
+              <td>
+                <div class="choices" role="group" aria-label="item1">
+                  <label class="choice"><input type="radio" name="a1" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="a1" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="a1" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="a1" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="a1_preuve" type="text" placeholder="Ex : syllabus.pdf — emplacement (Drive/URL)"></td>
+            </tr>
 
-              <tr>
-                <td>2. Le programme et comp&eacute;tences sont align&eacute;s avec la maquette p&eacute;dagogique.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="a2" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="a2" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="a2" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="a2" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="a2_preuve" type="text" placeholder="Ex : grille_competences.xlsx"></td>
-              </tr>
+            <tr>
+              <td>2. Le programme et compétences sont alignés avec la maquette pédagogique.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="a2" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="a2" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="a2" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="a2" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="a2_preuve" type="text" placeholder="Ex : grille_competences.xlsx"></td>
+            </tr>
 
-              <tr>
-                <td>3. Le contenu est actualis&eacute; (R&eacute;f&eacute;rences/Ressources R&eacute;centes).</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="a3" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="a3" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="a3" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="a3" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="a3_preuve" type="text" placeholder="Ex : bibliographie_2025.pdf"></td>
-              </tr>
+            <tr>
+              <td>3. Le contenu est actualisé (Références/Ressources Récentes).</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="a3" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="a3" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="a3" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="a3" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="a3_preuve" type="text" placeholder="Ex : bibliographie_2025.pdf"></td>
+            </tr>
 
-              <tr>
-                <td>4. Les modalit&eacute;s d&apos;&eacute;valuation sont coh&eacute;rentes avec les objectifs
-                  d&apos;apprentissage.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="a4" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="a4" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="a4" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="a4" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="a4_preuve" type="text" placeholder="Ex : grille_evaluation.pdf"></td>
-              </tr>
-            </tbody>
-          </table>
+            <tr>
+              <td>4. Les modalités d'évaluation sont cohérentes avec les objectifs d'apprentissage.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="a4" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="a4" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="a4" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="a4" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="a4_preuve" type="text" placeholder="Ex : grille_evaluation.pdf"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section" id="organisation">
+        <h2><span class="section-ornament">✦</span>Rubrique B — Organisation &amp; préparation</h2>
+        <table class="checks">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="width:280px">Réponse</th>
+              <th>Preuves / Commentaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Le syllabus/Fiche pédagogique a été mis à disposition en début de semestre.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="b1" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="b1" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="b1" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="b1" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="b1_preuve" type="text" placeholder="Ex : syllabus_date.pdf"></td>
+            </tr>
+
+            <tr>
+              <td>2. Les supports de cours sont disponibles (avant ou après la séance).</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="b2" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="b2" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="b2" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="b2" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="b2_preuve" type="text" placeholder="Ex : slides_repo/URL"></td>
+            </tr>
+
+            <tr>
+              <td>3. Les ressources matérielles et logistiques nécessaires ont été réservées.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="b3" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="b3" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="b3" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="b3" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="b3_preuve" type="text" placeholder="Ex : réservation_labo.pdf"></td>
+            </tr>
+
+            <tr>
+              <td>4. Le calendrier des évaluations a été communiqué aux étudiants.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="b4" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="b4" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="b4" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="b4" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="b4_preuve" type="text" placeholder="Ex : planning_eval.pdf"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section" id="pedagogie">
+        <h2><span class="section-ornament">✦</span>Rubrique C — Pédagogie &amp; méthodes</h2>
+        <table class="checks">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="width:280px">Réponse</th>
+              <th>Preuves / Commentaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. J'utilise une diversité de méthodes pédagogiques pour favoriser l'apprentissage.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="c1" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="c1" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="c1" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="c1" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="c1_preuve" type="text" placeholder="Ex : fiche_activites.pdf"></td>
+            </tr>
+
+            <tr>
+              <td>2. J'intègre des évaluations formatives (quiz, feedback) durant le semestre.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="c2" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="c2" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="c2" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="c2" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="c2_preuve" type="text" placeholder="Ex : quiz_results.csv"></td>
+            </tr>
+
+            <tr>
+              <td>3. J'adapte les supports aux besoins spécifiques des étudiants (accessibilité).</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="c3" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="c3" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="c3" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="c3" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="c3_preuve" type="text" placeholder="Ex : attest_accessibilite.pdf"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section" id="evaluation">
+        <h2><span class="section-ornament">✦</span>Rubrique D — Évaluation &amp; feedback</h2>
+        <table class="checks">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="width:280px">Réponse</th>
+              <th>Preuves/Commentaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Les critères d'évaluation et barèmes sont communiqués aux étudiants.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="d1" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="d1" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="d1" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="d1" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="d1_preuve" type="text" placeholder="Ex : barème_annexe.pdf"></td>
+            </tr>
+
+            <tr>
+              <td>2. Les travaux sont corrigés et restitués dans des délais raisonnables.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="d2" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="d2" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="d2" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="d2" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="d2_preuve" type="text" placeholder="Ex : date_correction.xlsx"></td>
+            </tr>
+
+            <tr>
+              <td>3. Le feedback fourni est constructif et orienté amélioration.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="d3" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="d3" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="d3" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="d3" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="d3_preuve" type="text" placeholder="Ex : copies_corrigees_anonymes.pdf"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section" id="suivi">
+        <h2><span class="section-ornament">✦</span>Rubrique E — Relation &amp; suivi des étudiants</h2>
+        <table class="checks">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="width:280px">Réponse</th>
+              <th>Preuves/Commentaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Les modalités de contact et permanences sont communiquées.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="e1" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="e1" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="e1" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="e1" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="e1_preuve" type="text" placeholder="Ex : page_personnelle.pdf"></td>
+            </tr>
+
+            <tr>
+              <td>2. Un suivi est assuré pour les étudiants en difficulté (référencement, tutorat).</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="e2" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="e2" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="e2" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="e2" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="e2_preuve" type="text" placeholder="Ex : liste_tutorats.xlsx"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section" id="ressources">
+        <h2><span class="section-ornament">✦</span>Rubrique F — Ressources &amp; documentation</h2>
+        <table class="checks">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="width:280px">Réponse</th>
+              <th>Preuves/Commentaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Les références bibliographiques et ressources sont listées et accessibles.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="f1" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="f1" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="f1" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="f1" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="f1_preuve" type="text" placeholder="Ex : bibliographie.pdf / URL"></td>
+            </tr>
+
+            <tr>
+              <td>2. Les supports numériques respectent les droits d'auteur/licences.</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="f2" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="f2" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="f2" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="f2" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="f2_preuve" type="text" placeholder="Ex : licences_doc.pdf"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section" id="innovation">
+        <h2><span class="section-ornament">✦</span>Rubrique G — Innovation &amp; professionnalisation</h2>
+        <table class="checks">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="width:280px">Réponse</th>
+              <th>Preuves/Commentaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Des activités favorisent l'employabilité (projets, stages, partenariats).</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="g1" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="g1" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="g1" value="Non">Non</label>
+                  <label class="choice"><input type="radio" name="g1" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="g1_preuve" type="text" placeholder="Ex : convention_entreprise.pdf"></td>
+            </tr>
+
+            <tr>
+              <td>2. J'utilise des outils numériques pédagogiques pertinents (quiz, forum, portfolio).</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="g2" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="g2" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="g2" value="Non">Non</label>
+                  <label class="choice"><input type="radio" name="g2" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="g2_preuve" type="text" placeholder="Ex : Moodle, Quizizz, etc."></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section" id="conformite">
+        <h2><span class="section-ornament">✦</span>Rubrique H — Conformité qualité/Référentiels</h2>
+        <table class="checks">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="width:280px">Réponse</th>
+              <th>Preuves / Commentaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Les preuves demandées sont déposées dans le dossier qualité (Drive / URL).</td>
+              <td>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="h2" value="Oui"> Oui</label>
+                  <label class="choice"><input type="radio" name="h2" value="Partiellement"> Partiellement</label>
+                  <label class="choice"><input type="radio" name="h2" value="Non"> Non</label>
+                  <label class="choice"><input type="radio" name="h2" value="N/A"> N/A</label>
+                </div>
+              </td>
+              <td><input name="h2_preuve" type="text" placeholder="Ex : dossier_qualite/enseignantX"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section" id="synthese">
+        <h2><span class="section-ornament">✦</span>Synthèse &amp; Plan d'action</h2>
+
+        <label for="synthese_text">Synthèse (200–400 caractères recommandés)</label>
+        <textarea id="synthese_text" name="synthese_text"
+          placeholder="Synthèse courte de l'auto-évaluation"></textarea>
+
+        <div style="margin-top:15px">
+          <label for="depot_preuves">Liste des preuves déposées (emplacement / URL)</label>
+          <textarea id="depot_preuves" name="depot_preuves"
+            placeholder="Ex : Drive/Unité/EnseignantX — syllabus.pdf; slides; grille_eval.pdf"></textarea>
         </div>
 
-        <div class="section" id="organisation">
-          <h2>Rubrique B — Organisation &amp; pr&eacute;paration</h2>
-          <table class="checks">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th style="width:280px">R&eacute;ponse</th>
-                <th>Preuves / Commentaires</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1. Le syllabus/Fiche p&eacute;dagogique a &eacute;t&eacute; mis &aacute; disposition en d&eacute;but
-                  de semestre.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="b1" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="b1" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="b1" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="b1" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="b1_preuve" type="text" placeholder="Ex : syllabus_date.pdf"></td>
-              </tr>
-
-              <tr>
-                <td>2. Les supports de cours sont disponibles (avant ou après la s&eacute;ance).</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="b2" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="b2" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="b2" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="b2" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="b2_preuve" type="text" placeholder="Ex : slides_repo/URL"></td>
-              </tr>
-
-              <tr>
-                <td>3. Les ressources mat&eacute;rielles et logistiques n&eacute;cessaires ont &eacute;t&eacute;
-                  r&eacute;serv&eacute;es.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="b3" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="b3" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="b3" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="b3" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="b3_preuve" type="text" placeholder="Ex : r&eacute;servation_labo.pdf"></td>
-              </tr>
-
-              <tr>
-                <td>4. Le calendrier des &eacute;valuations a &eacute;t&eacute; communiqu&eacute; aux &eacute;tudiants.
-                </td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="b4" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="b4" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="b4" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="b4" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="b4_preuve" type="text" placeholder="Ex : planning_eval.pdf"></td>
-              </tr>
-            </tbody>
-          </table>
+        <div style="margin-top:20px">
+          <label class="checkbox-inline" id="consentLabel">
+            <input type="checkbox" name="consent" value="ok" id="consent"> 
+            J'atteste de la sincérité de cette auto-évaluation
+          </label>
         </div>
+      </div>
 
-        <div class="section" id="pedagogie">
-          <h2>Rubrique C — P&eacute;dagogie &amp; m&eacute;thodes</h2>
-          <table class="checks">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th style="width:280px">R&eacute;ponse</th>
-                <th>Preuves / Commentaires</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1. J&apos;utilise une diversit&eacute; de m&eacute;thodes p&eacute;dagogiques pour favoriser
-                  l&apos;apprentissage.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="c1" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="c1" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="c1" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="c1" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="c1_preuve" type="text" placeholder="Ex : fiche_activites.pdf"></td>
-              </tr>
-
-              <tr>
-                <td>2. J&apos;intègre des &eacute;valuations formatives (quiz, feedback) durant le semestre.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="c2" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="c2" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="c2" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="c2" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="c2_preuve" type="text" placeholder="Ex : quiz_results.csv"></td>
-              </tr>
-
-              <tr>
-                <td>3. J&apos;adapte les supports aux besoins sp&eacute;cifiques des &eacute;tudiants
-                  &lpar;accessibilit&eacute;&rpar;.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="c3" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="c3" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="c3" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="c3" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="c3_preuve" type="text" placeholder="Ex : attest_accessibilite.pdf"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="section" id="evaluation">
-          <h2>Rubrique D — &eacute;valuation &amp; feedback</h2>
-          <table class="checks">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th style="width:280px">R&eacute;ponse</th>
-                <th>Preuves/Commentaires</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1. Les critères d&apos;&eacute;valuation et barèmes sont communiqu&eacute;s aux &eacute;tudiants.
-                </td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="d1" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="d1" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="d1" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="d1" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="d1_preuve" type="text" placeholder="Ex : barème_annexe.pdf"></td>
-              </tr>
-
-              <tr>
-                <td>2. Les travaux sont corrig&eacute;s et restitu&eacute;s dans des d&eacute;lais raisonnables.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="d2" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="d2" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="d2" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="d2" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="d2_preuve" type="text" placeholder="Ex : date_correction.xlsx"></td>
-              </tr>
-
-              <tr>
-                <td>3. Le feedback fourni est constructif et orient&eacute; am&eacute;lioration.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="d3" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="d3" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="d3" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="d3" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="d3_preuve" type="text" placeholder="Ex : copies_corrigees_anonymes.pdf"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="section" id="suivi">
-          <h2>Rubrique E — Relation &amp; suivi des &eacute;tudiants</h2>
-          <table class="checks">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th style="width:280px">R&eacute;ponse</th>
-                <th>Preuves/Commentaires</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1. Les modalit&eacute;s de contact et permanences sont communiqu&eacute;es.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="e1" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="e1" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="e1" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="e1" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="e1_preuve" type="text" placeholder="Ex : page_personnelle.pdf"></td>
-              </tr>
-
-              <tr>
-                <td>2. Un suivi est assur&eacute; pour les &eacute;tudiants en difficult&eacute;
-                  (r&eacute;f&eacute;rencement, tutorat).</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="e2" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="e2" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="e2" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="e2" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="e2_preuve" type="text" placeholder="Ex : liste_tutorats.xlsx"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="section" id="ressources">
-          <h2>Rubrique F — Ressources &amp; documentation</h2>
-          <table class="checks">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th style="width:280px">R&eacute;ponse</th>
-                <th>Preuves/Commentaires</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1. Les r&eacute;f&eacute;rences bibliographiques et ressources sont list&eacute;es et accessibles.
-                </td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="f1" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="f1" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="f1" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="f1" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="f1_preuve" type="text" placeholder="Ex : bibliographie.pdf / URL"></td>
-              </tr>
-
-              <tr>
-                <td>2. Les supports num&eacute;riques respectent les droits d&apos;auteur/licences.</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="f2" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="f2" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="f2" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="f2" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="f2_preuve" type="text" placeholder="Ex : licences_doc.pdf"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <!-- Rubrique G — Innovation & professionnalisation -->
-        <div class="section" id="innovation">
-          <h2>Rubrique G — Innovation &amp; professionnalisation</h2>
-          <table class="checks">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th style="width:280px">R&eacute;ponse</th>
-                <th>Preuves/Commentaires</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1. Des activit&eacute;s favorisent l&apos;employabilit&eacute; (projets, stages, partenariats).</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="g1" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="g1" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="g1" value="Non">Non</label>
-                    <label class="choice"><input type="radio" name="g1" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="g1_preuve" type="text" placeholder="Ex : convention_entreprise.pdf"></td>
-              </tr>
-
-              <tr>
-                <td>2. J&apos;utilise des outils num&eacute;riques p&eacute;dagogiques pertinents (quiz, forum,
-                  portfolio).</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="g2" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="g2" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="g2" value="Non">Non</label>
-                    <label class="choice"><input type="radio" name="g2" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="g2_preuve" type="text" placeholder="Ex : Moodle, Quizizz, etc."></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="section" id="conformite">
-          <h2>Rubrique H — Conformit&eacute; qualit&eacute;/R&eacute;f&eacute;rentiels</h2>
-          <table class="checks">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th style="width:280px">R&eacute;ponse</th>
-                <th>Preuves / Commentaires</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Les preuves demand&eacute;es sont d&eacute;pos&eacute;es dans le dossier qualit&eacute; (Drive /
-                  URL).</td>
-                <td>
-                  <div class="choices">
-                    <label class="choice"><input type="radio" name="h2" value="Oui"> Oui</label>
-                    <label class="choice"><input type="radio" name="h2" value="Partiellement"> Partiellement</label>
-                    <label class="choice"><input type="radio" name="h2" value="Non"> Non</label>
-                    <label class="choice"><input type="radio" name="h2" value="N/A"> N/A</label>
-                  </div>
-                </td>
-                <td><input name="h2_preuve" type="text" placeholder="Ex : dossier_qualite/enseignantX"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Synthèse et actions -->
-        <div class="section" id="synthese">
-          <h2>Synthèse &amp; Plan d&apos;action</h2>
-
-          <label for="synthese_text">Synthèse (200–400 caractères recommand&eacute;s)</label>
-          <textarea id="synthese_text" name="synthese_text"
-            placeholder="Synthèse courte de l&apos;auto-&eacute;valuation"></textarea>
-
-
-          <div style="margin-top:10px">
-            <label for="depot_preuves">Liste des preuves d&eacute;pos&eacute;es (emplacement / URL)</label>
-            <textarea id="depot_preuves" name="depot_preuves"
-              placeholder="Ex : Drive/Unit&eacute;/EnseignantX — syllabus.pdf; slides; grille_eval.pdf"></textarea>
-          </div>
-
-          <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <label class="checkbox-inline" id="consentLabel"><input type="checkbox" name="consent" value="ok"
-                id="consent"> J&apos;atteste
-              de la
-              sinc&eacute;rit&eacute; de
-              cette auto&minus;&eacute;valuation.</label>
-          </div>
-        </div>
-
-        <div class="footer">
-          <div>Universit&eacute; d&apos;Oran 2 Mohamed Ben Ahmed — Cellule Assurance Qualit&eacute;</div>
-          <div><button type="button" class="btn" onclick="validateForm()">🖨️ Imprimer / PDF</button></div>
-        </div>
-      </form>
+      <div class="footer">
+        <div>Université d'Oran 2 Mohamed Ben Ahmed — Cellule Assurance Qualité</div>
+        <div><button type="button" class="btn" onclick="downloadPDF()">📥 Télécharger PDF</button></div>
+      </div>
+    </form>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script>
-    // Ensure selected options are visible in print
-    function validateForm() {
+    async function downloadPDF() {
       var errors = [],
         nom = document.forms["checklist"]["enseignant"],
         unite = document.forms["checklist"]["unite"];
+      
       if (nom.value == "") {
-        errors.unshift("Nom et Pr&eacute;nom Vide!!!");
+        errors.push("Nom et Prénom Vide!!!");
         nom.focus();
+        alert(errors.join('\n'));
+        return;
       }
       else if (unite.value == "") {
-        errors.unshift("Selectionnez Unité!!!");
+        errors.push("Selectionnez Unité!!!");
         unite.focus();
+        alert(errors.join('\n'));
+        return;
       }
-      if (errors.length == 0) {
-        if (document.getElementById("consent").checked == false) {
-          document.getElementById("consentLabel").style.borderColor = 'red';
-          document.getElementById("consentLabel").style.color = "Red";
-          document.getElementById("consentLabel").style.fontSize = "large";
+      
+      if (document.getElementById("consent").checked == false) {
+        document.getElementById("consentLabel").style.borderColor = 'red';
+        document.getElementById("consentLabel").style.color = "Red";
+        document.getElementById("consentLabel").style.fontSize = "large";
+        alert("Vous devez attester de la sincérité de cette auto-évaluation!");
+        return;
+      }
+
+      // Add PDF mode class for special styling
+      const page = document.querySelector('.page');
+      const body = document.body;
+      
+      page.classList.add('pdf-mode');
+      body.style.background = '#f4e8d0';
+      
+      // Hide elements not needed in PDF
+      const btn = document.querySelector('.btn').parentElement;
+      const hints = document.querySelectorAll('.hint');
+      
+      btn.style.display = 'none';
+      hints.forEach(h => h.style.display = 'none');
+      
+      // Highlight checked options
+      const checkedRadios = document.querySelectorAll('input[type="radio"]:checked');
+      const checkedCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+      
+      checkedRadios.forEach(radio => {
+        const label = radio.parentElement;
+        label.style.fontWeight = '700';
+        label.style.background = 'rgba(212, 175, 55, 0.3)';
+        label.style.borderColor = '#d4af37';
+        label.style.borderWidth = '2px';
+      });
+      
+      checkedCheckboxes.forEach(checkbox => {
+        const label = checkbox.parentElement;
+        label.style.fontWeight = '700';
+        label.style.background = 'rgba(212, 175, 55, 0.3)';
+        label.style.borderColor = '#d4af37';
+        label.style.borderWidth = '2px';
+      });
+
+      // Wait a bit for styles to apply
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
+      try {
+        // Capture the page with html2canvas
+        const canvas = await html2canvas(page, {
+          scale: 3,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: '#f4e8d0',
+          logging: false,
+          windowWidth: page.scrollWidth,
+          windowHeight: page.scrollHeight,
+          onclone: (clonedDoc) => {
+            const clonedPage = clonedDoc.querySelector('.page');
+            clonedPage.style.boxShadow = 'none';
+            clonedPage.style.margin = '0';
+          }
+        });
+
+        // Create PDF with jsPDF
+        const { jsPDF } = window.jspdf;
+        const imgWidth = 210; // A4 width in mm
+        const pageHeight = 297; // A4 height in mm
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        let heightLeft = imgHeight;
+        let position = 0;
+
+        const pdf = new jsPDF('p', 'mm', 'a4', true);
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+
+        // Add first page
+        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, '', 'FAST');
+        heightLeft -= pageHeight;
+
+        // Add additional pages if needed
+        while (heightLeft > 0) {
+          position = heightLeft - imgHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, '', 'FAST');
+          heightLeft -= pageHeight;
         }
-        else window.print();
+
+        // Save the PDF
+        const filename = `Checklist_Auto_Evaluation_${nom.value.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+        pdf.save(filename);
+
+      } catch (error) {
+        console.error('Erreur lors de la génération du PDF:', error);
+        alert('Une erreur est survenue lors de la génération du PDF. Veuillez réessayer.');
+      } finally {
+        // Restore UI
+        page.classList.remove('pdf-mode');
+        body.style.background = '';
+        btn.style.display = '';
+        hints.forEach(h => h.style.display = '');
+        
+        // Remove highlighting
+        checkedRadios.forEach(radio => {
+          const label = radio.parentElement;
+          label.style.fontWeight = '';
+          label.style.background = '';
+          label.style.borderColor = '';
+          label.style.borderWidth = '';
+        });
+        
+        checkedCheckboxes.forEach(checkbox => {
+          const label = checkbox.parentElement;
+          label.style.fontWeight = '';
+          label.style.background = '';
+          label.style.borderColor = '';
+          label.style.borderWidth = '';
+        });
       }
     }
   </script>
